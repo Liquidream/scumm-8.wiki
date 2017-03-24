@@ -1,6 +1,6 @@
 Welcome to the scumm-8 wiki!
 
-Below you will find the SCUMM-8 API reference.  This API was *heavily* inspired by the original SCUMM command reference, and kept close to the original (where possible/applicable).
+Below you will find the SCUMM-8 API reference.  This API was **heavily** inspired by the original [SCUMM command reference](http://www.wilmunder.com/Arics_World/Games.html).
 
 # SCUMM-8 API Reference
 
