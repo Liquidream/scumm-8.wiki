@@ -1,8 +1,12 @@
 Welcome to the SCUMM-8 Wiki!
 
-Below you will find the SCUMM-8 API reference.  This API was **heavily** inspired by the original [SCUMM command reference](http://www.wilmunder.com/Arics_World/Games.html).
+# Getting Started
+
+If you want to start building your own SCUMM-8 game, I'd recommend you download a copy of the [Template cart](https://github.com/Liquidream/scumm-8/blob/master/template.p8) as an example to see how it all works.  Then simply replace with your own game content (rooms, objects, actors, graphics, music, etc.)
 
 # SCUMM-8 API Reference
+
+Below you will find the SCUMM-8 API reference.  This API was **heavily** inspired by the original [SCUMM command reference](http://www.wilmunder.com/Arics_World/Games.html).
 
 ## startup_script()
 TODO: Document this...
