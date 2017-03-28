@@ -1,4 +1,4 @@
-Welcome to the SCUMM-8 Wiki!
+![SCUMM-8](https://github.com/Liquidream/scumm-8/raw/media/SCUMM-8%20Preview.gif)
 
 # Getting Started
 
