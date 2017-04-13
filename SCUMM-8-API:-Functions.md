@@ -1,6 +1,71 @@
-# SCUMM-8 API Reference
-
 Below you will find the SCUMM-8 API reference.  This API was **heavily** inspired by the original [SCUMM command reference](http://www.wilmunder.com/Arics_World/Games.html).
+
+# Definitions (Room/Object/Actor)
+* **x,y**
+  * Position of Object within a Room
+
+* **w,h**
+  * Width and height (in sprite cel's) of an Object
+
+* **state**
+  * Desc
+
+* **property**
+  * Desc
+
+* **property**
+  * Desc
+
+* **property**
+  * Desc
+
+* **property**
+  * Desc
+
+* **property**
+  * Desc
+
+* **property**
+  * Desc
+
+* **property**
+  * Desc
+
+* **property**
+  * Desc
+
+* **property**
+  * Desc
+
+* **property**
+  * Desc
+
+* **property**
+  * Desc
+
+* **property**
+  * Desc
+
+* **property**
+  * Desc
+
+* **property**
+  * Desc
+
+* **property**
+  * Desc
+
+* **property**
+  * Desc
+
+* **property**
+  * Desc
+
+
+TODO: Document this...
+
+
+# Functions
 
 ## startup_script()
 TODO: Document this...
