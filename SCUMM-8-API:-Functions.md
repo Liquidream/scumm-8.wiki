@@ -6,6 +6,13 @@ For a sprite tile to be deemed "walkable", you must set the Flag 0 (see below). 
 
 
 # Definitions (Room/Object/Actor)
+
+* **map**
+  * The x1,y1 (top-left cell pos) and x2,y2 (bottom-right cell pos) of the map that should be used as the room.
+
+For example:
+`map = {80,24,103,31}`
+
 * **x,y**
   * Position of Object within a Room.
 
@@ -55,9 +62,6 @@ For example:
 
 For example: 
 `use_dir = face_right`
-
-* **property**
-  * Desc
 
 * **property**
   * Desc
