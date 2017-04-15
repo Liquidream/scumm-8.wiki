@@ -13,6 +13,9 @@ For a sprite tile to be deemed "walkable", you must set the Flag 0 (see below). 
 For example:
 `map = {80,24,103,31}`
 
+* **name**
+  * The display name of an Object/Actor.
+
 * **x,y**
   * Position of Object within a Room.
 
@@ -63,11 +66,11 @@ For example:
 For example: 
 `use_dir = face_right`
 
-* **property**
-  * Desc
+* **repeat_x**
+  * Number of times to repeatedly draw object on the x axis (useful for tiled objects, such as fences)
 
-* **property**
-  * Desc
+* **use_with**
+  * If specified, then the object can be used in combination with another object.  For example: `use_with=true`
 
 * **property**
   * Desc
