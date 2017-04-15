@@ -32,11 +32,19 @@ e.g. `state=state_here`
 For example: 
 `classes = { class_openable, class_door }`
 
-* **property**
-  * Desc
+* **flip_x**
+  * If true, the Object' sprite will be drawn flipped on the horizontal axis.
 
-* **property**
-  * Desc
+* **use_pos**
+  * States the position the selected player will walk to when object is interacted with. The available use positions are:
+    * **pos_infront** = Stand in-front of object
+    * **pos_left** = Stand to the left of object
+    * **pos_right** = Stand to the right of object
+    * **pos_above** = Stand just above the object
+    * **pos_center** = Stand in center of object
+
+For example: 
+`use_pos = pos_left`
 
 * **property**
   * Desc
