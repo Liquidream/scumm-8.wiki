@@ -72,59 +72,46 @@ For example:
 * **use_with**
   * If specified, then the object can be used in combination with another object.  For example: `use_with=true`
 
-* **property**
-  * Desc
+* **col_replace**
+  * Allows you to specify an alternative color to one originally in room/object/actor sprites.  Useful for reusing existing content. For example: `col_replace = {5,2}`
 
-* **property**
-  * Desc
-
-* **property**
-  * Desc
-
-* **property**
-  * Desc
-
-* **property**
-  * Desc
-
-* **property**
-  * Desc
-
-* **property**
-  * Desc
-
-* **property**
-  * Desc
-
-* **property**
-  * Desc
-
-* **property**
-  * Desc
+* **lighting**
+  * Specifies the lighting level to use for a given room/object/actor, from 1=Normal to 0=black (default = 1).
 
 
-TODO: Document this...
+TODO: Finish this...!
 
 
 # Functions
 
 ## startup_script()
-TODO: Document this...
+The script to be run on game start-up.  Do all of your game initialisation here.  For example, set the starting room, if nothing else.
 
 ## camera_at(val)
-TODO: Document this...
+Position the camera centrally at the following x pos.
 
 ## camera_follow(actor)
-TODO: Document this...
+Set the camera to follow the specified actor. e.g. `camera_follow(selected_actor)`
 
 ## camera_pan_to(val)
-TODO: Document this...
+Automatically pan the camera from it's current position to the position specified (can be an x-pos, or an object). e.g. camera_pan_to(door2)
 
 ## wait_for_camera()
-TODO: Document this...
+Use this to "pause" the current script until the camera has finishing panning to target position.
 
 ## cutscene(type, func_cutscene, func_override)
-TODO: Document this...
+Start a cut-scene.  Cutscenes allow for automated scripting of action, such as talking, movement and room transitions.  There are three types of cutscenes: 
+
+For example:
+`cutscene(
+   1, -- no verbs
+   function()
+	camera_at(144)
+	camera_pan_to(selected_actor)
+	wait_for_camera()
+	say_line("wow! look at that old house:i wonder if anyone's home...")
+   end
+)`
 
 ## dialog_add(msg)
 TODO: Document this...
