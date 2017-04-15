@@ -46,6 +46,16 @@ For example:
 For example: 
 `use_pos = pos_left`
 
+* **use_dir**
+  * States the direction the selected player will face to when object is interacted with. The available use positions are:
+    * **face_front**
+    * **face_left**
+    * **face_back**
+    * **face_right**
+
+For example: 
+`use_dir = face_right`
+
 * **property**
   * Desc
 
