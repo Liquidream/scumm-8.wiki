@@ -1,20 +1,36 @@
 Below you will find the SCUMM-8 API reference.  This API was **heavily** inspired by the original [SCUMM command reference](http://www.wilmunder.com/Arics_World/Games.html).
+# Basic Principles
+* "Walkable" tiles
+For a sprite tile to be deemed "walkable", you must set the Flag 0 (see below).  Otherwise the selected player will not be able to navigate a path to the tile when used in a room's map.
+![](http://i.imgur.com/rUjLcck.png)
+
 
 # Definitions (Room/Object/Actor)
 * **x,y**
-  * Position of Object within a Room
+  * Position of Object within a Room.
 
 * **w,h**
-  * Width and height (in sprite cel's) of an Object
+  * Width and height (in sprite cel's) of an Object.
 
 * **state**
-  * Desc
+  * The name of the state (which in turn, references a sprite number) to show for the object/actor.
+e.g. `state=state_here`
 
-* **property**
-  * Desc
+* **trans_col**
+  * The color to draw as transparent (defaults to 0 = black)
 
-* **property**
-  * Desc
+* **classes**
+  * Object and Actors can have multiple classes attributed, all of which have different effects. The available classes are:
+    * **class_untouchable** = Item cannot be interacted with at all
+    * **class_pickupable** = Item can be picked-up into actor's inventory
+    * **class_talkable** = Actor can be talked to
+    * **class_giveable** = Object can be given to another Actor
+    * **class_openable** = Object can be opened
+    * **class_actor** = Object is an Actor (not just a normal Object)
+    * **class_door** = Object is a door (will allow easy linking to other rooms using `target_door` property.
+
+For example: 
+`classes = { class_openable, class_door }`
 
 * **property**
   * Desc
@@ -167,7 +183,7 @@ note: an actor's talk animation is not activated as it is with say-line.
 TODO: Document this...
 
 
-## put_actor_at(actor, x, y, room)
+## put_at(obj_or_actor, x, y, room)
 TODO: Document this...
 
 
