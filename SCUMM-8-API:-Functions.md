@@ -1,5 +1,3 @@
-# Functions
-
 ## startup_script()
 The script to be run on game start-up.  Do all of your game initialisation here.  For example, set the starting room, if nothing else.
 
@@ -7,10 +5,13 @@ The script to be run on game start-up.  Do all of your game initialisation here.
 Position the camera centrally at the following x pos.
 
 ## camera_follow(actor)
-Set the camera to follow the specified actor. e.g. `camera_follow(selected_actor)`
+Set the camera to follow the specified actor. 
+For example: `camera_follow(selected_actor)`
 
 ## camera_pan_to(val)
-Automatically pan the camera from it's current position to the position specified (can be an x-pos, or an object). e.g. camera_pan_to(door2)
+Automatically pan the camera from it's current position to the position specified (can be an x-pos, or an object).
+
+For example: `camera_pan_to(door2)`
 
 ## wait_for_camera()
 Use this to "pause" the current script until the camera has finishing panning to target position.
