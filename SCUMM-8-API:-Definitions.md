@@ -101,6 +101,23 @@ verbs = {
 }
 ```
 
+### Scripts (list)
+Allows you to specify a list of functions that are specific to a given object, actor or room.  These scripts can then either be called directly (synchronously) or run asynchronously via the `start_script()` function.
+
+For example:
+```lua
+scripts = {
+  anim_fire = function()
+    while true do
+      for f=1,3 do
+        obj_fire.state = f
+        break_time(8)
+      end
+    end
+  end
+}
+```
+
 ### Init (func)
 (OPTIONAL) 
 If specified, the `init()` function will be called on start-up, and allows for further object initialisation to be performed.
@@ -124,7 +141,7 @@ draw = function(me)
   -- draw stairs (using pico-8 standard map function)
   map(56,23, 68,52, 6,1)
 end,
-``
+```
 
 ## Room-specific Definitions
 The following property(s) only apply to Room definitions.
@@ -142,7 +159,19 @@ objects = {
 ```
 
 ### Enter (func)
-TODO: Finish this!
+If specified, the code within the `enter` function will be executed every time the room is "entered".  Therefore, if you only want the code run once, you'll need to set a flag and check for it.
+```lua
+enter = function(me)
+  -- animate fireplace
+  start_script(me.scripts.anim_fire, true) -- bg script
+end,
+```
 
 ### Exit (func)
-TODO: Finish this!
+If specified, the code within the `exit` function will be executed every time the room is "exited".  Therefore, if you only want the code run once, you'll need to set a flag and check for it.
+```lua
+exit = function(me)
+  -- pause fireplace while not in room (to save cpu)
+  stop_script(me.scripts.anim_fire)
+end,
+```
