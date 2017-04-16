@@ -1,5 +1,5 @@
 ## startup_script()
-The script to be run on game start-up.  Do all of your game initialisation here.  For example, set the starting room, if nothing else.
+The script to be run on game start-up.  Override this function to do all of your game initialisation.  For example: set the starting room.
 
 ## camera_at(val)
 Position the camera centrally at the following x pos.
@@ -138,40 +138,48 @@ Pause current script execution until the currently-displayed message finishes it
 
 (**Note:** This is automatically called by default when using `say_line()` or `print_line()`)
 
-
 ## say_line(actor, msg, use_caps, dont_wait_msg)
-TODO: Document this...
-
+This command prints a line to the screen and causes the speaker's mouth to animate for the duration of the printed text display.
+### Parameters
+ * `actor`*(table, OPTIONAL)* - The talking actor (Default = `selected_actor`)
+ * `msg`*(string)* - The text to be spoken.
+ * `use_caps`*(boolean, OPTIONAL)* - Whether or not to display text in ALL CAPITALS (Default = `false`).
+ * `dont_wait_msg`*(boolean, OPTIONAL)* - Whether or not to pause the script execution until the message has finished its display time (Default = `false`).
 
 ## stop_talking()
-stop everyone talking & remove displayed text
-TODO: Document this...
-
+Stop everyone talking & remove displayed text.
 
 ## print_line(msg, x, y, col, align, use_caps, dont_wait_msg)
-punctuation...
-  > ":" new line, shown after text prior expires
-  > ";" new line, shown immediately
-note: an actor's talk animation is not activated as it is with say-line.
-TODO: Document this...
+This command prints a string to the screen. Used for messages from non-actors (e.g. a PA system or when there are no actors present).
+ * `msg`*(string)* - The text to be spoken.
+ * `x`/`y`*(number)* - The x and y position to display the text.
+ * `align`*(number, OPTIONAL)* - The type of alignment to use for the text block.
+    * **0 = No Alignment** (Default)
+    * **1 = Center-align**
+ * `use_caps`*(boolean, OPTIONAL)* - Whether or not to display text in ALL CAPITALS (Default = `false`).
+ * `dont_wait_msg`*(boolean, OPTIONAL)* - Whether or not to pause the script execution until the message has finished its display time (Default = `false`).
 
+### Punctuation
+The following characters can be used within the `msg` parameter to perform useful actions:
+  * ":" = New line, shown after current text prior expires
+  * ";" = New line, shown immediately
+
+(**Note**: an Actor's talk animation is not activated with `print_line()` as it is with `say-line()`)
 
 ## put_at(obj_or_actor, x, y, room)
-TODO: Document this...
-
+Places an object or actor immediately at the specified `room`'s `x` and `y` position.  The room parameter should be omitted if just moving an object within the same room.
 
 ## walk_to(actor, x, y)
-walk actor to position
-TODO: Document this...
+Walk actor to the `x` and `y` position specified. If the target position is "walkable", the actor will find the shortest possible path and start walking.  If the target position is not "walkable", the actor will attempt to walk as close to it as possible.
 
 ## wait_for_actor(actor)
-TODO: Document this...
+This command waits before running the next line of code until the actor gets to its destination.  For example, to wait until an actor walks to a target position before continuing code execution.
 
 ## proximity(obj1, obj2)
-TODO: Document this...
+Returns the distance between two actors/objects (as a `number`).
 
 ## valid_verb(verb, object)
-TODO: Document this...
+Returns whether or not the specified `verb` is supported (e.g. has been defined) on the specified object/actor.
 
 ## shake(enabled)
-TODO: Document this...
+If enabled, performs a screen-shake effect until called again with a `false` parameter.
