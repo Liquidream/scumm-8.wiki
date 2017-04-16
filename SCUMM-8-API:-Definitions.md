@@ -74,26 +74,72 @@ e.g. `state=state_here`
 
 ## Object/Actor-specific Definitions
 
-### dependent_on
-TODO: Finish this!
+### dependent_on / dependent_on_state
+Makes this object's state dependent on a particular state of another object.  For example, a can of Pepsi inside a refrigerator. If the door is closed, the Pepsi would not be visible or touchable. The Pepsi is dependent on the refrigerator door being open.
 
-### dependent_on_state
-TODO: Finish this!
+Code example:
+```lua
+dependent_on = obj_fridge_door,
+dependent_on_state = "state_open",
+```
 
 ### Verbs (func list)
-TODO: Finish this!
+The `verbs` property allows you to specify a list of functions for each verb that the object supports.  When a user chooses a verb from the UI and clicks on the object, the defined function will be executed.
+
+For example:
+```lua
+verbs = {
+  walkto = function(me)
+    come_out_door(me, obj_front_door)
+  end,
+  open = function(me)
+    open_door(me, obj_front_door)
+  end,
+  close = function(me)
+    close_door(me, obj_front_door)
+  end
+}
+```
 
 ### Init (func)
-TODO: Finish this!
+(OPTIONAL) 
+If specified, the `init()` function will be called on start-up, and allows for further object initialisation to be performed.
+
+For example:
+```lua
+init = function(me)  
+  me.target_door = obj_hall_door_library
+end
+```
 
 ### Draw (func)
-TODO: Finish this!
+(OPTIONAL) 
+If specified, the `draw()` function will be called during the draw process, overriding any specified `state` property(s).  This is useful if an object is dynamic or difficult to achieve with sprites alone.  Such as circles, lines, particles, etc. 
+
+For example:
+```lua
+draw = function(me)
+  -- switch transparency
+  set_trans_col(8, true)
+  -- draw stairs (using pico-8 standard map function)
+  map(56,23, 68,52, 6,1)
+end,
+``
 
 ## Room-specific Definitions
-TODO: Finish this!
+The following property(s) only apply to Room definitions.
 
 ### Objects (list)
-TODO: Finish this!
+Specifies the list of objects (variables) that should exist in this room.  If objects are not added to a Rooms `objects` list, they will not be drawn.
+
+For example:
+```lua
+objects = {
+  obj_library_door_hall,
+  obj_lightswitch,
+  obj_fire
+},
+```
 
 ### Enter (func)
 TODO: Finish this!
