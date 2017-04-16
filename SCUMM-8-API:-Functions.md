@@ -145,26 +145,27 @@ while not selected_sentence do break_time() end
 ## dialog_hide()
 This will temporarily hide the current dialog, without losing the current statements.  This is typically run *after* selecting a statement, but allows you to re-run **dialog_start** again later to re-display current dialog options.
 
-
 ## dialog_end()
-TODO: Document this...
+This will indicate the end of a dialog session, returning back to previous game mode (or whatever the script defines next).
 
 ## get_use_pos(obj)
-TODO: Document this...
+Returns the defined (or default) position that an Actor should be in to "use" it.  For example, where to stand in a doorway before passing through.  Typically, this wouldn't need to be called directly, as walking to or using objects in SCUMM-8 will use this value automatically.
 
 ## do_anim(actor, cmd_type, cmd_value)
-TODO: Document this...
+Perform an Actor animation cycle.  Currently, only one command is supported: "anim_face", which will animate the Actor to turn and face a specified target direction.  For example: `do_anim(selected_actor, "anim_face", "face_front")`
 
 ## open_door(door_obj1, door_obj2)
-open one (or more) doors
-TODO: Document this...
+Open one (or more) doors, by changing their state to "state_open". As doors tend to always have a counterpart (the door you enter in Room A, and the door you exit in Room B), this helper function makes it easy to keep paired doors' state in sync.  For example: `open_door(me, obj_front_door_inside)`
 
 ## close_door(door_obj1, door_obj2)
-close one (or more) doors
-TODO: Document this...
+Close one (or more) doors. Just like above, but the opposite!
 
 ## come_out_door(from_door, to_door, fade_effect)
-TODO: Document this...
+This command is used to: change rooms, place the selected-actor at the door in a new room and also (optionally) perform a fade/transition effect. This helper function will also automatically check the state of the *from_door* to ensure it is open before you can enter it.  For example: 
+```lua
+-- exit the hallway to the front door, and perform an "iris" fade out/in
+come_out_door(obj_hall_door, obj_front_door, 1)
+```
 
 ## fades(fade, dir)
 1=down, -1=up
