@@ -12,6 +12,12 @@ For example:
 * **x,y**
   * Position of Object within a Room.
 
+* **z**
+  * The z/depth pos of Object within a Room (useful for forcing objects to appear in-front/behind others)
+  * The z-plane system in SCUMM-8 is from -64 to 64 
+    * (with the `map` being drawn at plane 0)
+  * (Defaults to same as `y` pos)
+
 * **w,h**
   * Width and height (in sprite cel's) of an Object.
 
