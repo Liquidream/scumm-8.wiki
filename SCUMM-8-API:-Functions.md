@@ -6,6 +6,7 @@ Position the camera centrally at the following x pos.
 
 ## camera_follow(actor)
 Set the camera to follow the specified actor. 
+
 For example: `camera_follow(selected_actor)`
 
 ## camera_pan_to(val)
@@ -17,7 +18,17 @@ For example: `camera_pan_to(door2)`
 Use this to "pause" the current script until the camera has finishing panning to target position.
 
 ## cutscene(type, func_cutscene, func_override)
-Start a cut-scene.  Cutscenes allow for automated scripting of action, such as talking, movement and room transitions.  There are three types of cutscenes: 
+Start a cut-scene.  Cutscenes allow for automated scripting of action, such as talking, movement and room transitions.  
+### Parameters
+ * `type`*(number)* - The type of cutscene to use.  There are three types of cutscenes: 
+    * **1 = No verbs**
+        * This removes the interface during the cut-scene. On exiting the cut-scene the camera is following the selected-actor.
+    * **2 = Quick-cut**
+        * This leaves the verbs on the screen but still turns off the cursor.
+    * **3 = No verbs & no follow**
+        * This component of cut-scene is the same as the no-verbs section with the exception that the camera does not auto-follow the selected-actor afterwards.
+ * `func_cutscene`*(function)* - The function/script to run as cutscene.
+ * `func_override`*(function, OPTIONAL)* - The function/script to run if/when the user skips the main cutscene.  Typically, this code would simply position all objects/actors and state as they would appear had the user let the cutscene run its course.  Also remember to stop music/sfx, if applicable.
 
 For example:
 ```lua
