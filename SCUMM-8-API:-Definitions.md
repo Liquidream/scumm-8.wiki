@@ -1,4 +1,5 @@
-## Definitions (Room/Object/Actor)
+## Data Definitions (Room/Object/Actor)
+The following definitions should be specified within the `data` property section (string block), where it will be "unpacked" at run-time.
 
 * **map**
   * The x1,y1 (top-left cell pos) and x2,y2 (bottom-right cell pos) of the map that should be used as the room.  
@@ -71,5 +72,31 @@ e.g. `state=state_here`
   * Specifies the lighting level to use for a given room/object/actor, from 1=Normal to 0=black (default = 1).
   * For example: `lighting = 0.75`
 
-TODO: Finish this...!
+## Object/Actor-specific Definitions
 
+### dependent_on
+TODO: Finish this!
+
+### dependent_on_state
+TODO: Finish this!
+
+### Verbs (func list)
+TODO: Finish this!
+
+### Init (func)
+TODO: Finish this!
+
+### Draw (func)
+TODO: Finish this!
+
+## Room-specific Definitions
+TODO: Finish this!
+
+### Objects (list)
+TODO: Finish this!
+
+### Enter (func)
+TODO: Finish this!
+
+### Exit (func)
+TODO: Finish this!
