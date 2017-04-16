@@ -108,12 +108,22 @@ come_out_door(obj_hall_door, obj_front_door, 1)
 
 ## change_room(new_room, fade)
 This command changes the camera to a new room. In the process it causes the `exit()` code from the last room to be run and then the `enter()` code in the new room.  Optionally, you can specify a fade transition to use.
+For example:
+```lua
+-- go to title "room", using iris fade
+change_room(rm_title, 1) 
+```
 
 ## start_script(func, bg)
 Creates new "thread" for script and adds it to list of local (or background) scripts.
 ### Parameters
  * `func`*(function)* - The function/script to run.
  * `bg`*(boolean, OPTIONAL - default = false)* - If true, runs the script at a background/global-level (which always run), rather than room-level (which stop on exiting the current room).
+For example:
+```lua
+-- animate clock (as background script)
+start_script(me.scripts.anim_clock, true)
+```
 
 ## script_running(func)
 Returns whether or not the specified function is currently active, regardless of whether it's running at room-level or background-level.
@@ -122,7 +132,7 @@ Returns whether or not the specified function is currently active, regardless of
 Finds and terminates the specified function (if running)
 
 ## break_time(jiffies)
-Wait for # of cycles specified (min 1 cycle)
+Wait for # of cycles specified (min 1 cycle).  If no time specified, will sleep for one cycle. For example: `break_time(10)`
 
 ## wait_for_message()
 Pause current script execution until the currently-displayed message finishes its time-out.
@@ -137,6 +147,11 @@ This command prints a line to the screen and causes the speaker's mouth to anima
  * `use_caps`*(boolean, OPTIONAL)* - Whether or not to display text in ALL CAPITALS (Default = `false`).
  * `dont_wait_msg`*(boolean, OPTIONAL)* - Whether or not to pause the script execution until the message has finished its display time (Default = `false`).
 
+For example:
+```lua
+say_line(purp_tentacle, "stop!:come back here!", true)
+```
+
 ## stop_talking()
 Stop everyone talking & remove displayed text.
 
@@ -144,6 +159,7 @@ Stop everyone talking & remove displayed text.
 This command prints a string to the screen. Used for messages from non-actors (e.g. a PA system or when there are no actors present).
  * `msg`*(string)* - The text to be spoken.
  * `x`/`y`*(number)* - The x and y position to display the text.
+ * `col`*(number, OPTIONAL)* - The color to use for the text (Default = 7 / White).
  * `align`*(number, OPTIONAL)* - The type of alignment to use for the text block.
     * **0 = No Alignment** (Default)
     * **1 = Center-align**
@@ -156,9 +172,18 @@ The following characters can be used within the `msg` parameter to perform usefu
   * ";" = New line, shown immediately
 
 (**Note**: an Actor's talk animation is not activated with `print_line()` as it is with `say-line()`)
+For example:
+```lua
+print_line("deep in the caribbean:on the isle of thimbleweed!", 64, 45, 8, 1, true)
+```
 
 ## walk_to(actor, x, y)
 Walk actor to the `x` and `y` position specified. If the target position is "walkable", the actor will find the shortest possible path and start walking.  If the target position is not "walkable", the actor will attempt to walk as close to it as possible.
+
+For example:
+```lua
+walk_to(selected_actor, other_actor.x - 8, other_actor.y)
+```
 
 ## wait_for_actor(actor)
 This command waits before running the next line of code until the actor gets to its destination.  For example, to wait until an actor walks to a target position before continuing code execution.
@@ -181,5 +206,11 @@ Perform a fade transition.
     * **1 = Fade down**
     * **-1 = Fade up**
 
+For example:
+```lua
+-- fade out, using "iris" transition
+fades(1, 1)
+```
+
 ## shake(enabled)
-If enabled, performs a screen-shake effect until called again with a `false` parameter.
+If enabled/`true`, performs a screen-shake effect until called again with a `false` parameter.
