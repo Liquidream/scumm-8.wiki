@@ -76,13 +76,16 @@ This will temporarily hide the current dialog, without losing the current statem
 ## dialog_end()
 This will indicate the end of a dialog session, returning back to previous game mode (or whatever the script defines next).
 
-## get_use_pos(obj)
-Returns the defined (or default) position that an Actor should be in to "use" it.  For example, where to stand in a doorway before passing through.  Typically, this wouldn't need to be called directly, as walking to or using objects in SCUMM-8 will use this value automatically.
-
 ## do_anim(actor, cmd_type, cmd_value)
 Perform an Actor animation cycle.  Currently, only one command is supported: "anim_face", which will animate the Actor to turn and face a specified target direction.  
 
 For example: `do_anim(selected_actor, "anim_face", "face_front")`
+
+## pickup_obj(obj)
+This command picks up an object, puts it into the selected-actor's inventory (setting them as the object's owner) and removes the object from any room it was previously in.
+
+## get_use_pos(obj)
+Returns the defined (or default) position that an Actor should be in to "use" it.  For example, where to stand in a doorway before passing through.  Typically, this wouldn't need to be called directly, as walking to or using objects in SCUMM-8 will use this value automatically.
 
 ## open_door(door_obj1, door_obj2)
 Open one (or more) doors, by changing their state to "state_open". As doors tend to always have a counterpart (the door you enter in Room A, and the door you exit in Room B), this helper function makes it easy to keep paired doors' state in sync.  
@@ -103,20 +106,8 @@ This helper function will also automatically check the state of the `from_door` 
 come_out_door(obj_hall_door, obj_front_door, 1)
 ```
 
-## fades(fade, dir)
-Perform a fade transition.  
-### Parameters
- * `fade`*(number)* - The type of fade transition to use.  
-    * Currently there is only one transition: "iris" (`1`), which closes to black like a camera shutter.
- * `dir`*(number)* - The direction to fade in/out
-    * **1 = Fade down**
-    * **-1 = Fade up**
-
 ## change_room(new_room, fade)
 This command changes the camera to a new room. In the process it causes the `exit()` code from the last room to be run and then the `enter()` code in the new room.  Optionally, you can specify a fade transition to use.
-
-## pickup_obj(obj)
-This command picks up an object, puts it into the selected-actor's inventory (setting them as the object's owner) and removes the object from any room it was previously in.
 
 ## start_script(func, bg)
 Creates new "thread" for script and adds it to list of local (or background) scripts.
@@ -166,20 +157,29 @@ The following characters can be used within the `msg` parameter to perform usefu
 
 (**Note**: an Actor's talk animation is not activated with `print_line()` as it is with `say-line()`)
 
-## put_at(obj_or_actor, x, y, room)
-Places an object or actor immediately at the specified `room`'s `x` and `y` position.  The room parameter should be omitted if just moving an object within the same room.
-
 ## walk_to(actor, x, y)
 Walk actor to the `x` and `y` position specified. If the target position is "walkable", the actor will find the shortest possible path and start walking.  If the target position is not "walkable", the actor will attempt to walk as close to it as possible.
 
 ## wait_for_actor(actor)
 This command waits before running the next line of code until the actor gets to its destination.  For example, to wait until an actor walks to a target position before continuing code execution.
 
+## put_at(obj_or_actor, x, y, room)
+Places an object or actor immediately at the specified `room`'s `x` and `y` position.  The room parameter should be omitted if just moving an object within the same room.
+
 ## proximity(obj1, obj2)
 Returns the distance between two actors/objects (as a `number`).
 
 ## valid_verb(verb, object)
 Returns whether or not the specified `verb` is supported (e.g. has been defined) on the specified object/actor.
+
+## fades(fade, dir)
+Perform a fade transition.  
+### Parameters
+ * `fade`*(number)* - The type of fade transition to use.  
+    * Currently there is only one transition: "iris" (`1`), which closes to black like a camera shutter.
+ * `dir`*(number)* - The direction to fade in/out
+    * **1 = Fade down**
+    * **-1 = Fade up**
 
 ## shake(enabled)
 If enabled, performs a screen-shake effect until called again with a `false` parameter.
