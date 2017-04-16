@@ -5,12 +5,12 @@ The script to be run on game start-up.  Do all of your game initialisation here.
 Position the camera centrally at the following x pos.
 
 ## camera_follow(actor)
-Set the camera to follow the specified actor. 
+Set the camera to follow the specified `actor`. 
 
 For example: `camera_follow(selected_actor)`
 
 ## camera_pan_to(val)
-Automatically pan the camera from it's current position to the position specified (can be an x-pos, or an object).
+Automatically pan the camera from it's current position to the position specified (can be an x-pos, or an object/actor).
 
 For example: `camera_pan_to(door2)`
 
@@ -43,11 +43,11 @@ cutscene(
 )
 ```
 
-
 ## dialog_clear()
 Clears any previous dialog options (used when talking between actors).
 
 ## dialog_set(msg_table)
+Specify the list of selectable text for the current list of dialog options.
 ```lua
 -- build dialog options
 dialog_set({ 
@@ -62,7 +62,7 @@ dialog_set({
 Adds line of selectable text to the current list of dialog options.
 
 ## dialog_start(col, hl_col)
-Starts an dialog session, which will present the user with the current list of dialog statements to choose from. This is typically seen when a player is "talking" to an Actor.  The statements are displayed using the *col* color specified by default, then switch to *hl_col* when the cursor is hovering a statement. Typically, you would then loop while waiting for an option to be selected.
+Starts an dialog session, which will present the user with the current list of dialog statements to choose from. This is typically seen when a player is "talking" to an Actor.  The statements are displayed using the `col` color specified by default, then switch to `hl_col` when the cursor is hovering a statement. Typically, you would then loop while waiting for an option to be selected.
 For example: 
 ```lua
 dialog_start(selected_actor.col, 7)
@@ -80,49 +80,63 @@ This will indicate the end of a dialog session, returning back to previous game 
 Returns the defined (or default) position that an Actor should be in to "use" it.  For example, where to stand in a doorway before passing through.  Typically, this wouldn't need to be called directly, as walking to or using objects in SCUMM-8 will use this value automatically.
 
 ## do_anim(actor, cmd_type, cmd_value)
-Perform an Actor animation cycle.  Currently, only one command is supported: "anim_face", which will animate the Actor to turn and face a specified target direction.  For example: `do_anim(selected_actor, "anim_face", "face_front")`
+Perform an Actor animation cycle.  Currently, only one command is supported: "anim_face", which will animate the Actor to turn and face a specified target direction.  
+
+For example: `do_anim(selected_actor, "anim_face", "face_front")`
 
 ## open_door(door_obj1, door_obj2)
-Open one (or more) doors, by changing their state to "state_open". As doors tend to always have a counterpart (the door you enter in Room A, and the door you exit in Room B), this helper function makes it easy to keep paired doors' state in sync.  For example: `open_door(me, obj_front_door_inside)`
+Open one (or more) doors, by changing their state to "state_open". As doors tend to always have a counterpart (the door you enter in Room A, and the door you exit in Room B), this helper function makes it easy to keep paired doors' state in sync.  
+
+For example: `open_door(me, obj_front_door_inside)`
 
 ## close_door(door_obj1, door_obj2)
 Close one (or more) doors. Just like above, but the opposite!
 
 ## come_out_door(from_door, to_door, fade_effect)
-This command is used to: change rooms, place the selected-actor at the door in a new room and also (optionally) perform a fade/transition effect. This helper function will also automatically check the state of the *from_door* to ensure it is open before you can enter it.  For example: 
+This command is used to: 
+  1. Change rooms, 
+  2. Place the selected-actor at the door in a new room and also 
+  3. *(optionally)* Perform a fade/transition effect. 
+This helper function will also automatically check the state of the `from_door` to ensure it is open before you can enter it.  For example: 
 ```lua
 -- exit the hallway to the front door, and perform an "iris" fade out/in
 come_out_door(obj_hall_door, obj_front_door, 1)
 ```
 
 ## fades(fade, dir)
-1=down, -1=up
-TODO: Document this...
+Perform a fade transition.  
+### Parameters
+ * `fade`*(number)* - The type of fade transition to use.  
+    * Currently there is only one transition: "iris" (`1`), which closes to black like a camera shutter.
+ * `dir`*(number)* - The direction to fade in/out
+    * **1 = Fade down**
+    * **-1 = Fade up**
 
 ## change_room(new_room, fade)
-TODO: Document this...
+This command changes the camera to a new room. In the process it causes the `exit()` code from the last room to be run and then the `enter()` code in the new room.  Optionally, you can specify a fade transition to use.
 
-## pickup_obj(objname)
-TODO: Document this...
+## pickup_obj(obj)
+This command picks up an object, puts it into the selected-actor's inventory (setting them as the object's owner) and removes the object from any room it was previously in.
 
-## start_script(func, bg, noun1, noun2)
-create new thread for script and add to list of local_scripts (or background scripts)
-TODO: Document this...
+## start_script(func, bg)
+Creates new "thread" for script and adds it to list of local (or background) scripts.
+### Parameters
+ * `func`*(function)* - The function/script to run.
+ * `bg`*(boolean, OPTIONAL - default = false)* - If true, runs the script at a background/global-level (which always run), rather than room-level (which stop on exiting the current room).
 
 ## script_running(func)
-TODO: Document this...
+Returns whether or not the specified function is currently active, regardless of whether it's running at room-level or background-level.
 
 ## stop_script(func)
-find script and stop it running
-TODO: Document this...
+Finds and terminates the specified function (if running)
 
 ## break_time(jiffies)
-wait for cycles specified (min 1 cycle)
-TODO: Document this...
-
+Wait for # of cycles specified (min 1 cycle)
 
 ## wait_for_message()
-TODO: Document this...
+Pause current script execution until the currently-displayed message finishes its time-out.
+
+(**Note:** This is automatically called by default when using `say_line()` or `print_line()`)
 
 
 ## say_line(actor, msg, use_caps, dont_wait_msg)
