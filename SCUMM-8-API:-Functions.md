@@ -103,7 +103,8 @@ Use this to "pause" the current script until the camera has finishing panning to
 Start a cut-scene.  Cutscenes allow for automated scripting of action, such as talking, movement and room transitions.  There are three types of cutscenes: 
 
 For example:
-`cutscene(
+```lua
+cutscene(
    1, -- no verbs
    function()
 	camera_at(144)
@@ -111,22 +112,39 @@ For example:
 	wait_for_camera()
 	say_line("wow! look at that old house:i wonder if anyone's home...")
    end
-)`
+)
+```
 
-## dialog_add(msg)
-TODO: Document this...
-
-## dialog_set(msg_table)
-TODO: Document this...
-
-## dialog_start(col, hlcol)
-TODO: Document this...
-
-## dialog_hide()
-TODO: Document this...
 
 ## dialog_clear()
-TODO: Document this...
+Clears any previous dialog options (used when talking between actors).
+
+## dialog_set(msg_table)
+```lua
+-- build dialog options
+dialog_set({ 
+        "why did you stop me?",
+	"where am i?",
+	"who are you?",
+	"nevermind"
+})
+```
+
+## dialog_add(msg)
+Adds line of selectable text to the current list of dialog options.
+
+## dialog_start(col, hl_col)
+Starts an dialog session, which will present the user with the current list of dialog statements to choose from. This is typically seen when a player is "talking" to an Actor.  The statements are displayed using the *col* color specified by default, then switch to *hl_col* when the cursor is hovering a statement. Typically, you would then loop while waiting for an option to be selected.
+For example: 
+```lua
+dialog_start(selected_actor.col, 7)
+-- wait for selection
+while not selected_sentence do break_time() end
+```
+
+## dialog_hide()
+This will temporarily hide the current dialog, without losing the current statements.  This is typically run *after* selecting a statement, but allows you to re-run **dialog_start** again later to re-display current dialog options.
+
 
 ## dialog_end()
 TODO: Document this...
