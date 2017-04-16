@@ -1,8 +1,7 @@
-# Definitions (Room/Object/Actor)
+## Definitions (Room/Object/Actor)
 
 * **map**
-  * The x1,y1 (top-left cell pos) and x2,y2 (bottom-right cell pos) of the map that should be used as the room.
-
+  * The x1,y1 (top-left cell pos) and x2,y2 (bottom-right cell pos) of the map that should be used as the room.  
 For example:
 `map = {80,24,103,31}`
 
@@ -32,7 +31,7 @@ e.g. `state=state_here`
     * **class_actor** = Object is an Actor (not just a normal Object)
     * **class_door** = Object is a door (will allow easy linking to other rooms using `target_door` property.
 
-For example: 
+  * For example: 
 `classes = { class_openable, class_door }`
 
 * **flip_x**
@@ -46,7 +45,7 @@ For example:
     * **pos_above** = Stand just above the object
     * **pos_center** = Stand in center of object
 
-For example: 
+  * For example: 
 `use_pos = pos_left`
 
 * **use_dir**
@@ -55,8 +54,7 @@ For example:
     * **face_left**
     * **face_back**
     * **face_right**
-
-For example: 
+  * For example: 
 `use_dir = face_right`
 
 * **repeat_x**
@@ -66,11 +64,12 @@ For example:
   * If specified, then the object can be used in combination with another object.  For example: `use_with=true`
 
 * **col_replace**
-  * Allows you to specify an alternative color to one originally in room/object/actor sprites.  Useful for reusing existing content. For example: `col_replace = {5,2}`
+  * Allows you to specify an alternative color to one originally in room/object/actor sprites.  Useful for reusing existing content. 
+  * For example: `col_replace = {5,2}`
 
 * **lighting**
   * Specifies the lighting level to use for a given room/object/actor, from 1=Normal to 0=black (default = 1).
-
+  * For example: `lighting = 0.75`
 
 TODO: Finish this...!
 
