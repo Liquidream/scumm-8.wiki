@@ -1,11 +1,6 @@
 ## Data Definitions (Room/Object/Actor)
 The following definitions should be specified within the `data` property section (string block), where it will be "unpacked" at run-time.
 
-* **map**
-  * The x1,y1 (top-left cell pos) and x2,y2 (bottom-right cell pos) of the map that should be used as the room.  
-For example:
-`map = {80,24,103,31}`
-
 * **name**
   * The display name of an Object/Actor.
 
@@ -151,6 +146,11 @@ end,
 
 ## Room-specific Definitions
 The following property(s) only apply to Room definitions.
+
+* **map**
+  * The x1,y1 (top-left cell pos) and x2,y2 (bottom-right cell pos) of the map that should be used as the room.  
+For example:
+`map = {80,24,103,31}`
 
 ### Objects (list)
 Specifies the list of objects (variables) that should exist in this room.  If objects are not added to a Rooms `objects` list, they will not be drawn.
