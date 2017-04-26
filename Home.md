@@ -14,4 +14,4 @@ For a full list of the functions and features available, please refer to the [SC
 
 At some point, you will likely hit the limits of PICO-8's max compression size (and/or character count).  For this, I highly recommend Dan Sanderson's [picotool](https://github.com/dansanderson/picotool). Specifically, the **luamin** function, which minifies Lua code.
 
-![SCUMM-8](https://github.com/Liquidream/scumm-8/raw/media/SCUMM-8%20Preview.gif)
+![SCUMM-8](http://i.imgur.com/LO57HFN.gif) 
