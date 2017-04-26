@@ -191,7 +191,9 @@ end,
 
 ## Actor-specific Definitions
 The following properties only apply to Actor definitions.
+
 ### Properties
+
 * **idle**
   * A list of sprite numbers to use for when the Actor is just standing (e.g. not walking, etc.).  There should be four items specified; one frame for each possible face direction.
 
@@ -199,6 +201,15 @@ For example:
 ```lua
 -- (face front, left, back, right)
 idle = { 193, 197, 199, 197 }
+```
+* **talk**
+  * A list of sprite numbers to use as an overlay for when the Actor is talking (e.g. to show mouth in open position).  There should be four items specified; one frame for each possible face direction.
+  * **NOTE**: The position of the talk sprite overlay is currently hard-coded to be the 2nd sprite down (e.g. 8 pixels) from the top of the Actor.  This will be customizable in the next release.
+
+For example: 
+```lua
+-- (talking front, left, back, right)
+talk = { 218, 219, 220, 219 }
 ```
 
 * **walk_anim_side / walk_anim_front / walk_anim_back**
