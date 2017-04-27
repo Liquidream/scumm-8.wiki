@@ -26,7 +26,7 @@ e.g. `state=state_here`
   * Object and Actors can have multiple classes attributed, all of which have different effects. The available classes are:
     * **class_untouchable** = Item cannot be interacted with at all
     * **class_pickupable** = Item can be picked-up into actor's inventory
-    * **class_talkable** = Actor can be talked to
+    * **class_talkable** = Object can be talked to
     * **class_giveable** = Object can be given to another Actor
     * **class_openable** = Object can be opened
     * **class_actor** = Object is an Actor (not just a normal Object)
