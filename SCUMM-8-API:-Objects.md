@@ -1,7 +1,8 @@
 ## Object Definitions
-The following properties apply to Object definitions.
 
 ### Properties
+The following properties apply to Object definitions.
+
 * **name**
   * The display name of an Object/Actor.
 
