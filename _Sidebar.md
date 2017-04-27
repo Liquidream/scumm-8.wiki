@@ -1,11 +1,9 @@
 **[[Home|Home]]**
 
-**Overview**
+**Introduction**
 * [[About SCUMM-8|SCUMM 8 API]]
-
-**First Steps**
 * [[Getting started|Home]]
-* [[Basics|SCUMM 8 API: Basics]]
+* [[Basic Principles|SCUMM 8 API: Basics]]
 
 **Definitions**
 * [[Rooms|SCUMM 8 API: Rooms]]
