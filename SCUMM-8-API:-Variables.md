@@ -6,7 +6,9 @@ Gets or sets the default Actor and also the one that the player can control.
 
 
 ## selected_sentence
-Gets the sentence that the player selected, follows showing a list of [dialog](SCUMM-8-API%3A-Functions#dialog_clear) options.
+Gets the sentence that the player selected, follows showing a list of [dialog](SCUMM-8-API%3A-Functions#dialog_clear) options.  Dialog sentences have the following properties:
+ * **num**
+    * The index number of the selected sentence
 
 
 # Debugging Variables
