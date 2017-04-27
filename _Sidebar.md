@@ -3,7 +3,8 @@
 **Overview**
 * [[About SCUMM-8|SCUMM 8 API]]
 
-**Getting started**
+**First Steps**
+* [[Getting started|Home]]
 * [[Basics|SCUMM 8 API: Basics]]
 
 **Definitions**
