@@ -1,6 +1,6 @@
 **[[Home|Home]]**
 
-**Intro**
+**Overview**
 * [[About SCUMM-8|SCUMM 8 API]]
 
 **Getting started**
