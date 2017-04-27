@@ -1,7 +1,8 @@
 ## Actor Definitions
-The following properties apply to Actor definitions.
 
 ### Properties
+The following properties apply to Actor definitions.
+
 * **name**
   * The display name of an Actor.
 
@@ -9,7 +10,7 @@ The following properties apply to Actor definitions.
   * Position of Actor within a Room.
 
 * **z**
-  * The z/depth pos of Actor within a Room (useful for forcing objects to appear in-front/behind others)
+  * The z/depth pos of Actor within a Room (useful for forcing Actors to appear in-front/behind others)
   * The z-plane system in SCUMM-8 is from -64 to 64 
     * (with the `map` being drawn at plane 0)
   * (Defaults to same as `y` pos)
@@ -19,16 +20,13 @@ The following properties apply to Actor definitions.
 
 * **classes**
   * Actors can have multiple classes attributed, all of which have different effects. The available classes are:
-    * **class_untouchable** = Item cannot be interacted with at all
-    * **class_pickupable** = Item can be picked-up into actor's inventory
+    * **class_untouchable** = Actor cannot be interacted with at all
     * **class_talkable** = Actor can be talked to
-    * **class_giveable** = Object can be given to another Actor
-    * **class_openable** = Object can be opened
+    * **class_openable** = Actor can be opened(?)
     * **class_actor** = Object is an Actor (not just a normal Object)
-    * **class_door** = Object is a door (will allow easy linking to other rooms using `target_door` property.
 
   * For example: 
-`classes = { class_openable, class_door }`
+`classes = { class_actor, class_talkable }`
 
 * **use_pos**
   * The position the selected player will walk to when Actor is interacted with. The available use positions are:
