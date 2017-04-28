@@ -9,6 +9,7 @@
 * [[Rooms|SCUMM 8 API: Rooms]]
 * [[Objects|SCUMM 8 API: Objects]]
 * [[Actors|SCUMM 8 API: Actors]]
+* [[Verbs|SCUMM 8 API: Verbs]]
 
 **Core Variables**
 * [[Variables|SCUMM 8 API: Variables]]
