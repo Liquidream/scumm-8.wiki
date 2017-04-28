@@ -64,14 +64,27 @@ e.g. `state=state_here`
 * **dependent_on / dependent_on_state**
   * Makes this object's state dependent on a particular state of another object.  For example, a can of Pepsi inside a refrigerator. If the door is closed, the Pepsi would not be visible or touchable. The Pepsi is dependent on the refrigerator door being open.
 
-Code example:
-```lua
-dependent_on = obj_fridge_door,
-dependent_on_state = "state_open",
-```
+      Code example:
+      ```lua
+      dependent_on = obj_fridge_door,
+      dependent_on_state = "state_open",
+      ```
 
 * **repeat_x**
   * Number of times to repeatedly draw object on the x axis (useful for tiled objects, such as fences)
+
+* **trans_col**
+  * The color to draw as transparent (defaults to 0 = black)
+
+* **col_replace**
+  * Allows you to specify an alternative color to one originally in room/object/actor sprites.  Useful for reusing existing content. 
+  * For example: `col_replace = {5,2}`
+
+* **lighting**
+  * Specifies the lighting level to use for a given room/object/actor, from 1=Normal to 0=black (default = 1).
+  * For example: `lighting = 0.75`
+
+
 
 ### Verbs (func list)
 The `verbs` property allows you to specify a list of functions for each verb that the object supports.  When a user chooses a verb from the UI and clicks on the object, the defined function will be executed.
@@ -91,18 +104,6 @@ verbs = {
 }
 ```
 
-* **trans_col**
-  * The color to draw as transparent (defaults to 0 = black)
-
-* **col_replace**
-  * Allows you to specify an alternative color to one originally in room/object/actor sprites.  Useful for reusing existing content. 
-  * For example: `col_replace = {5,2}`
-
-* **lighting**
-  * Specifies the lighting level to use for a given room/object/actor, from 1=Normal to 0=black (default = 1).
-  * For example: `lighting = 0.75`
-
-
 ### Scripts (list)
 Allows you to specify a list of functions that are specific to a given object, actor or room.  These scripts can then either be called directly (synchronously) or run asynchronously via the `start_script()` function.
 
@@ -121,7 +122,7 @@ scripts = {
 ```
 
 ### Init (func)
-(OPTIONAL) 
+(OPTIONAL)  
 If specified, the `init()` function will be called on start-up, and allows for further object initialisation to be performed.
 
 For example:
@@ -132,7 +133,7 @@ end
 ```
 
 ### Draw (func)
-(OPTIONAL) 
+(OPTIONAL)  
 If specified, the `draw()` function will be called during the draw process, overriding any specified `state` property(s).  This is useful if an object is dynamic or difficult to achieve with sprites alone.  Such as circles, lines, particles, etc. 
 
 For example:
