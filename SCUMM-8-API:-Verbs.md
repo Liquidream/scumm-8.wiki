@@ -8,7 +8,7 @@ Please see below for more information.
 ### GIVE
 When you want an Object that can be **given** to someone, you define the actions to occur on the Object being given.  When the Object's `give` function is called, the Actor it's being given to will be automatically passed as as parameter (such as `noun2` below).
 
-For example:
+For example (within an Object definition):
 ```lua
 give = function(me, noun2)
   -- am i being given to the right person?
@@ -29,7 +29,7 @@ There are two ways an Object can be used: directly (e.g. `use computer`), or wit
 
 When the Object's `use` function is called, the Object it's being used with will be automatically passed as as parameter (such as `noun2` below).
 
-For example:
+For example (within an Object definition):
 ```lua
 use = function(me, noun2)
   -- am i being used on the correct object?
