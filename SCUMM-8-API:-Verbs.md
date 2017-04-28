@@ -1,6 +1,15 @@
 ## Overview
 Verbs have always been core to classic point & click adventure game engines and SCUMM-8 is no different. You can even customize/rename the verbs if you need to.
 
+Verbs can be defined on both Objects and Actors and are located within the `verb` property.
+```lua
+verbs = {
+  lookat = function(me)
+    say_line("it looks like a ticket to thimblecon '87")
+  end,
+}
+```
+
 ## Special Verbs
 There are some verbs that function in particular ways (such as GIVE and USE).  
 Please see below for more information.
