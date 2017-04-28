@@ -72,6 +72,7 @@ The following properties apply to Actor definitions.
 
       For example: 
       ```lua
+      -- (facing front, left, back, right)
       walk_anim_side = { 196, 197, 198, 197 }
       walk_anim_front = { 194, 193, 195, 193 }
       walk_anim_back = { 200, 199, 201, 199 }
@@ -112,18 +113,19 @@ The `verbs` property allows you to specify a list of functions for each verb tha
 For example:
 ```lua
 verbs = {
-  walkto = function(me)
-    come_out_door(me, obj_front_door)
+  lookat = function(me)
+    say_line("it's a weird looking tentacle, thing!")
   end,
-  open = function(me)
-    open_door(me, obj_front_door)
+  talkto = function(me)
+    say_line(me, "what do you want, Human?!")
   end,
-  close = function(me)
-    close_door(me, obj_front_door)
+  use = function(me)
+    -- switch character
+    selected_actor = me
+    camera_follow(me)
   end
 }
 ```
-
 
 ### Scripts (list)
 Allows you to specify a list of functions that are specific to a given Actor.  These scripts can then either be called directly (synchronously) or run asynchronously via the `start_script()` function.
@@ -131,12 +133,11 @@ Allows you to specify a list of functions that are specific to a given Actor.  T
 For example:
 ```lua
 scripts = {
-  anim_fire = function()
+  watch_tentacle = function()
     while true do
-      for f=1,3 do
-        obj_fire.state = f
-        break_time(8)
-      end
+      -- automatically face actor as he moves around
+      do_anim(selected_actor, "anim_face", purp_tentacle)
+      break_time(10)
     end
   end
 }
