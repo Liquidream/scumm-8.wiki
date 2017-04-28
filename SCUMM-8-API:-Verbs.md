@@ -5,7 +5,7 @@ Verbs have always been core to classic point & click adventure game engines and 
 There are some verbs that function in particular ways (such as GIVE and USE).  Please see below for more information.
 
 ### GIVE
-When you want an Object that can be given to someone, you define the actions to occur on the Object being given.  When the Object's `give` function is called, the Actor its being given to will be automatically passed as as parameter (such as `noun2` below).
+When you want an Object that can be **given** to someone, you define the actions to occur on the Object being given.  When the Object's `give` function is called, the Actor it's being given to will be automatically passed as as parameter (such as `noun2` below).
 
 For example:
 ```lua
@@ -22,3 +22,20 @@ end
 ```
 
 ### USE
+When you want an Object that the player can **use**, you define the actions to occur on the Object being used.  
+
+There are two ways an Object can be used: directly (e.g. `use computer`), or with another Object (e.g `use disk with computer`).  If an Object should be used *with* something else, then you must specify `use_with=true` in the Object's data definition.  Otherwise, the Object's `use` function will be called before a second object could be clicked.
+
+When the Object's `use` function is called, the Object it's being used with will be automatically passed as as parameter (such as `noun2` below).
+
+For example:
+```lua
+use = function(me, noun2)
+  -- am i being used on the correct object?
+  if (noun2 == obj_computer) then
+    say_line("ok, the disk has been inserted")
+  else
+    say_line("i might need this")
+  end
+end,
+```
