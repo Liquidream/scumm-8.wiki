@@ -16,3 +16,6 @@
 
 **Core Functions**
 * [[Functions|SCUMM 8 API: Functions]]
+
+**Tutorials**
+* [[Switchable Characters|SCUMM 8 Tutorial: Switchable Characters]]
