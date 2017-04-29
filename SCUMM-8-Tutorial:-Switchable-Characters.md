@@ -11,39 +11,61 @@ Simply define two "dummy" inventory objects (with sprites of the target Actor) a
 
 ```lua
 obj_switch_tent = {		
-	data = [[
-		name = tentacle
-		w=1
-		h=1
-		state = state_here
-		state_here = 189
-	]],
-	verbs = {
-		use = function(me)
-			selected_actor = purp_tentacle
-			camera_follow(purp_tentacle)
-		end
-	}
+  data = [[
+    name=purple tentacle
+    state=state_here
+    state_here=170
+    trans_col=15
+    x=1
+    y=1
+    w=1
+    h=1
+  ]],
+  verbs = {
+    use = function(me)
+      selected_actor = purp_tentacle
+      camera_follow(purp_tentacle)
+    end
+    }
+  }
 }
 
-obj_switch_human = {		
-	data = [[
-		name = humanoid
-		w=1
-		h=1
-		state = state_here
-		state_here = 170
-	]],
-	verbs = {
-		use = function(me)
-			selected_actor = main_actor
-			camera_follow(main_actor)
-		end
-	}
+obj_switch_player= {		
+  data = [[
+    name=humanoid
+    state=state_here
+    state_here=209
+    trans_col=11
+    x=1
+    y=1
+    w=1
+    h=1
+  ]],
+  verbs = {
+    use = function(me)
+      selected_actor = main_actor
+      camera_follow(main_actor)
+    end
+  }
+}
+```
+...add them initially to a "dummy" Room that is never displayed (affectionately called "The Void")...
+
+```lua
+-- "the void" (room)
+-- a useful place to put objects/actors when you don't want them in a "displayable" room	
+rm_void = {
+  data = [[
+    map = {0,0}
+  ]],
+  objects = {
+    obj_switch_player,
+    obj_switch_tent
+  },
 }
 ```
 
-Then make sure to auto-add the dummy objects to all Actor inventories on within the `startup_script()` code.
+Finally, write a couple of lines within the `startup_script()` to ensure the dummy objects are automatically picked-up into the respective Actor's inventories...
 
 ```lua
 -- set initial inventory (if applicable)
