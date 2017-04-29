@@ -1,5 +1,5 @@
 ## Introduction
-The ability to switch between playable characters has been a unique feature of classic adventure games such as Maniac Mansion, Day of the Tentacle and (most recently) Thimbleweed Park.  This ability is pretty easy to replicate in SCUMM-8, as this tutorial will explain.
+The ability to switch between playable characters has been a unique feature of classic adventure games such as Maniac Mansion, Day of the Tentacle and (most recently) Thimbleweed Park.  This feature is pretty easy to replicate in SCUMM-8, as this tutorial will explain.
 
 <img src="https://github.com/Liquidream/scumm-8/raw/media/SCUMM-8%20WIP%235.gif" width="256">
 
@@ -12,14 +12,14 @@ Simply define two "dummy" inventory objects (with sprites of the target Actor) a
 ```lua
 obj_switch_tent = {		
   data = [[
-    name=purple tentacle
-    state=state_here
-    state_here=170
-    trans_col=15
-    x=1
-    y=1
-    w=1
-    h=1
+    name = purple tentacle
+    state = state_here
+    state_here = 170
+    trans_col = 15
+    x = 1
+    y = 1
+    w = 1
+    h = 1
   ]],
   verbs = {
     use = function(me)
@@ -32,14 +32,14 @@ obj_switch_tent = {
 
 obj_switch_player= {		
   data = [[
-    name=humanoid
-    state=state_here
-    state_here=209
-    trans_col=11
-    x=1
-    y=1
-    w=1
-    h=1
+    name = humanoid
+    state = state_here
+    state_here = 209
+    trans_col = 11
+    x = 1
+    y = 1
+    w = 1
+    h = 1
   ]],
   verbs = {
     use = function(me)
@@ -71,4 +71,15 @@ Finally, write a couple of lines within the `startup_script()` to ensure the dum
 -- set initial inventory (if applicable)
 pickup_obj(obj_switch_tent, main_actor)
 pickup_obj(obj_switch_player, purp_tentacle)
+```
+
+...and that's it! :smile:
+
+## Further steps
+If you wanted to take this further, you could also switch the Verb/Gui colors for each character (a la Thimbleweed Park), by modifying the following global properties:
+```lua
+verb_maincol = 12  -- main color (lt blue)
+verb_hovcol = 7    -- hover color (white)
+verb_shadcol = 1   -- shadow (dk blue)
+verb_defcol = 10   -- default action (yellow)
 ```
