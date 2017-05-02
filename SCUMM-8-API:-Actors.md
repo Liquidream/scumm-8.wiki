@@ -1,3 +1,5 @@
+Actors have similar properties to Objects, but they also have the ability to walk, talk and have inventory.
+
 ## Actor Definitions
 
 ### Properties
