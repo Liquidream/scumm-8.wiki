@@ -1,3 +1,5 @@
+Objects define stuff that the player can (typically) interact with inside the room - such as a fireplace or a door.
+
 ## Object Definitions
 
 ### Properties
