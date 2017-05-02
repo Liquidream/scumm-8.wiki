@@ -10,3 +10,5 @@ A playable sample game "Revenge of the SCUMM" can be [found here](http://www.lex
 While it is heavily "inspired" by the SCUMM engine, it isn't a true replica (for that you'll want good ol' [SCUMM-VM](https://en.wikipedia.org/wiki/ScummVM)).  
 
 However, SCUMM-8 attempts to stay as true as possible to the [original SCUMM command reference](http://www.wilmunder.com/Arics_World/Games.html).
+
+**NEXT:** [[Getting started...|Home]]
