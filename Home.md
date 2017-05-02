@@ -10,7 +10,7 @@ This cart contains an example room, object and actor and includes the "minified"
 
 For a more advanced example, check out the code to the SCUMM-8 [Demo Game](https://github.com/Liquidream/scumm-8/blob/master/game.p8) cart.
 
-For a full list of the functions and features available, please refer to the [SCUMM-8 API Reference](https://github.com/Liquidream/scumm-8/wiki/SCUMM-8-API).
+For documentation of the functions and features available, please refer to the [SCUMM-8 API Reference](https://github.com/Liquidream/scumm-8/wiki/SCUMM-8-API).
 
 At some point, you will likely hit the limits of PICO-8's max compression size (and/or character count).  For this, I highly recommend Dan Sanderson's [picotool](https://github.com/dansanderson/picotool). Specifically, the **luamin** function, which minifies Lua code.
 
