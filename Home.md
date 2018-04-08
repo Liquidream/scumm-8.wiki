@@ -8,7 +8,7 @@ If you want to start building your own SCUMM-8 game, I'd recommend you download 
 
 This cart contains an example room, object and actor and includes the "minified" SCUMM-8 engine code at the bottom to make it all work.  Then simply replace the top portion your own game content (rooms, objects, actors, graphics, music, etc.). 
 
-For a more advanced example, check out the code to the SCUMM-8 [Demo Game](https://github.com/Liquidream/scumm-8/blob/master/game.p8) cart.
+For a more advanced example, check out the code to the SCUMM-8 [Demo Game](https://github.com/Liquidream/scumm-8/blob/master/src/game.p8) cart.
 
 For documentation of the functions and features available, please see the [SCUMM-8 API Reference](https://github.com/Liquidream/scumm-8/wiki/SCUMM-8-API).
 
