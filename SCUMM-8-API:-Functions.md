@@ -139,13 +139,13 @@ Pause current script execution until the currently-displayed message finishes it
 
 (**Note:** This is automatically called by default when using `say_line()` or `print_line()`)
 
-## say_line(actor, msg, use_caps, dont_wait_msg)
+## say_line(actor, msg, use_caps, duration)
 This command prints a line to the screen and causes the speaker's mouth to animate for the duration of the printed text display.
 ### Parameters
  * `actor`*(table, OPTIONAL)* - The talking actor (Default = `selected_actor`)
  * `msg`*(string)* - The text to be spoken.
  * `use_caps`*(boolean, OPTIONAL)* - Whether or not to display text in ALL CAPITALS (Default = `false`).
- * `dont_wait_msg`*(boolean, OPTIONAL)* - Whether or not to pause the script execution until the message has finished its display time (Default = `false`).
+ * `duration`*(boolean, OPTIONAL)* - The duration that the message will display for (Default = Auto-calculated by length of msg).
 
 For example:
 ```lua
@@ -155,7 +155,7 @@ say_line(purp_tentacle, "stop!:come back here!", true)
 ## stop_talking()
 Stop everyone talking & remove displayed text.
 
-## print_line(msg, x, y, col, align, use_caps, dont_wait_msg)
+## print_line(msg, x, y, col, align, use_caps, duration)
 This command prints a string to the screen. Used for messages from non-actors (e.g. a PA system or when there are no actors present).
  * `msg`*(string)* - The text to be spoken.
  * `x`/`y`*(number)* - The x and y position to display the text.
@@ -164,7 +164,7 @@ This command prints a string to the screen. Used for messages from non-actors (e
     * **0 = No Alignment** (Default)
     * **1 = Center-align**
  * `use_caps`*(boolean, OPTIONAL)* - Whether or not to display text in ALL CAPITALS (Default = `false`).
- * `dont_wait_msg`*(boolean, OPTIONAL)* - Whether or not to pause the script execution until the message has finished its display time (Default = `false`).
+ * `duration`*(boolean, OPTIONAL)* - The duration that the message will display for (Default = Auto-calculated by length of msg).
 
 ### Punctuation
 The following characters can be used within the `msg` parameter to perform useful actions:
