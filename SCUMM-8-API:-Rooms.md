@@ -20,6 +20,13 @@ For example:
   * Specifies the lighting level to use for a given room/object/actor, from 1=Normal to 0=black (default = 1).
   * For example: `lighting = 0.75`
 
+* **autodepth_pos**
+  * Specifies the Y-positions use for simulated 3D depth, to make it seem Actors are walking closer to/further from the screen. Stored as a pair of numbers, which represent the top-most and bottom-most Y-positions on screen, when auto-scaling Actors in a room based on their position (default = `{9,50}`).
+  * For example: `autodepth_pos = {9,50}` (Actor will be their smallest size at <= 9px from top of viewscreen, and at their standard size at >= 50px)
+
+* **autodepth_scale**
+  * Specifies the scale to use for simulated 3D depth, to make it seem Actors are walking closer to/further from the screen. Stored as a pair of numbers, which represent the smallest and largest scale to use when auto-scaling Actors in a room, based on their position. Range is from 0=Tiny/Very far to 1=Normal size/Close (default = `{0.25,1}`).
+  * For example: `autodepth_scale = {0.25,1}` (Actor will be 1/4 original size at the farthest "distance", and orig size at closest point)
 
 ### Objects (list)
 Specifies the list of objects (variables) that should exist in this room.  If objects are not added to a Rooms `objects` list, they will not be drawn.
