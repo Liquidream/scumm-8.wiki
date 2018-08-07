@@ -60,12 +60,18 @@ The following properties apply to Actor definitions.
       ```
 * **talk**
   * A list of sprite numbers to use as an overlay for when the Actor is talking (e.g. to show mouth in open position).  There should be four items specified; one frame for each possible face direction.
-  * **NOTE**: The position of the talk sprite overlay is currently hard-coded to be the 2nd sprite down (e.g. 8 pixels) from the top of the Actor.  This will be customizable in the next release.
+  * **NOTE**:
+    * An (optional) X,Y position of the talk sprite overlay can also be set by specifying a 5th and 6th value in the list 
+      * _(by default, this offset is hard-coded to be the 2nd sprite down (e.g. 8 pixels) from the top of the Actor._
+    * An (optional) width & height of the talk sprite overlay can also be set by specifying a 7th and 8th value in the list 
+      * _(by default, this is hard-coded to 1x1)_
 
       For example: 
       ```lua
-      -- (talking front, left, back, right)
-      talk = { 218, 219, 220, 219 }
+      talk = { 218, 219, 220, 219, -- talking front, left, back, right, 
+               2, 0,               -- x-offset-pos, y-offset-pos,
+               1, 1                -- sprite width, sprite height
+      }  
       ```
 
 * **walk_anim_side / walk_anim_front / walk_anim_back**
@@ -108,6 +114,10 @@ The following properties apply to Actor definitions.
   * Specifies the lighting level to use for a given Actor. Range is from 1=Normal to 0=black (default = 1).
   * For example: `lighting = 0.75`
 
+* **scale**
+  * Specifies the scale factor to use when drawing the Actor. Range is from 1 = 100% to 0=almost 0% (default = 1)
+  * Leave as `nil` for auto-scaling (fake) 3D depth scaling to occur.
+  * If specified, this value will override and disable auto-scaling.
 
 ### Verbs (func list)
 The `verbs` property allows you to specify a list of functions for each verb that the Actor supports.  When a user chooses a verb from the UI and clicks on the Actor, the defined function will be executed.
