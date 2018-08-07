@@ -86,7 +86,8 @@ e.g. `state=state_here`
   * Specifies the lighting level to use for a given room/object/actor, from 1=Normal to 0=black (default = 1).
   * For example: `lighting = 0.75`
 
-
+* **scale**
+  * Specifies the scale factor to use when drawing the object. Range is from 1 = 100% to 0=almost 0% (default = 1)
 
 ### Verbs (func list)
 The `verbs` property allows you to specify a list of functions for each verb that the object supports.  When a user chooses a verb from the UI and clicks on the object, the defined function will be executed.
