@@ -70,7 +70,7 @@ say_line(purp_tentacle, "stop!:come back here!", true)
 ## stop_talking()
 Stop everyone talking & remove displayed text.
 
-## print_line(msg, x, y, col, align, use_caps, duration)
+## print_line(msg, x, y, col, align, use_caps, duration, big_font)
 This command prints a string to the screen. Used for messages from non-actors (e.g. a PA system or when there are no actors present).
  * `msg`*(string)* - The text to be spoken.
  * `x`/`y`*(number)* - The x and y position to display the text.
@@ -80,6 +80,7 @@ This command prints a string to the screen. Used for messages from non-actors (e
     * **1 = Center-align**
  * `use_caps`*(boolean, OPTIONAL)* - Whether or not to display text in ALL CAPITALS (Default = `false`).
  * `duration`*(boolean, OPTIONAL)* - The duration that the message will display for (Default = Auto-calculated by length of msg).
+ * `big_font`*(boolean, OPTIONAL)* - Whether or not to display text using BIG font (Default = `false`).
 
 ### Punctuation
 The following characters can be used within the `msg` parameter to perform useful actions:
