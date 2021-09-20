@@ -10,9 +10,9 @@ Speaking of players, they (and other characters) are represented as [[Actors|SCU
 Actors have similar properties to Objects, but they also have the ability to walk, talk and have inventory. 
 
 Other concepts to familiarise yourself with:
-* [Verbs](https://github.com/Liquidream/scumm-8/wiki/SCUMM-8-API%3A-Basics) - Allow you to "DO" things with Objects and Actors (inc. GIVE and USE things)
-* [Variables](https://github.com/Liquidream/scumm-8/wiki/SCUMM-8-API%3A-Variables) - Global properties that can are used to configure settings in your game.
-* [Functions](https://github.com/Liquidream/scumm-8/wiki/SCUMM-8-API%3A-Functions) - The main API functionality is provided through these functions.
+* [[Verbs|SCUMM 8 API: Verbs]] - Allow you to "DO" things with Objects and Actors (inc. GIVE and USE things)
+* [[Variables|SCUMM 8 API: Variables]] - Global properties that can are used to configure settings in your game.
+* [[Functions|SCUMM 8 API: Functions]] - The main API functionality is provided through these functions.
 
 ## Room Design
 ### "Walkable" tiles  
