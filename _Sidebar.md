@@ -19,4 +19,4 @@
 
 **Tutorials**
 * [[Switchable Characters|SCUMM 8 Tutorial: Switchable Characters]]
-* [[GFX Compression|GFX Compression - PX9 Cart Merge Util]]
+* [[GFX Compression|PX9 Cart Merge Util]]
